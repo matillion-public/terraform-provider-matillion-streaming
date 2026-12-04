@@ -858,6 +858,7 @@ func TestAccStreamingPipelineResource_postgres_s3(t *testing.T) {
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_s3", "s3_target.bucket", "test-streaming-bucket"),
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_s3", "s3_target.prefix", "streaming/data"),
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_s3", "s3_target.decimal_mapping", "legacy"),
+					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_s3", "s3_target.temporal_mapping", "epoch"),
 				),
 			},
 			{
@@ -903,9 +904,10 @@ resource "matillion-streaming_pipeline" "test_s3" {
   }
 
   s3_target = {
-    bucket         = "test-streaming-bucket"
-    prefix         = "streaming/data"
-    decimal_mapping = "legacy"
+    bucket           = "test-streaming-bucket"
+    prefix           = "streaming/data"
+    decimal_mapping  = "legacy"
+    temporal_mapping = "epoch"
   }
 }
 `, testAccGetAccountID(t), testAccGetRegion(), resourceName, testAccGetProjectID(t), testAccGetAgentID(t))
@@ -926,6 +928,7 @@ func TestAccStreamingPipelineResource_postgres_s3_optional_values_not_present(t 
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_s3_no_optional", "s3_target.bucket", "test-streaming-bucket"),
 					resource.TestCheckNoResourceAttr("matillion-streaming_pipeline.test_s3_no_optional", "s3_target.prefix"),
 					resource.TestCheckNoResourceAttr("matillion-streaming_pipeline.test_s3_no_optional", "s3_target.decimal_mapping"),
+					resource.TestCheckNoResourceAttr("matillion-streaming_pipeline.test_s3_no_optional", "s3_target.temporal_mapping"),
 				),
 			},
 			{
@@ -1313,6 +1316,7 @@ func TestAccStreamingPipelineResource_postgres_abs(t *testing.T) {
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_abs", "abs_target.account_name", "teststorageaccount"),
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_abs", "abs_target.prefix", "streaming/data"),
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_abs", "abs_target.decimal_mapping", "logical"),
+					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_abs", "abs_target.temporal_mapping", "native"),
 				),
 			},
 			{
@@ -1361,14 +1365,15 @@ resource "matillion-streaming_pipeline" "test_abs" {
   }
 
   abs_target = {
-    container       = "test-container"
-    account_name    = "teststorageaccount"
-    account_key     = {
+    container        = "test-container"
+    account_name     = "teststorageaccount"
+    account_key      = {
       type = "aws_secrets_manager"
       name = "test-storage-key"
     }
-    prefix          = "streaming/data"
-    decimal_mapping = "logical"
+    prefix           = "streaming/data"
+    decimal_mapping  = "logical"
+    temporal_mapping = "native"
   }
 }
 `, testAccGetAccountID(t), testAccGetRegion(), resourceName, testAccGetProjectID(t), testAccGetAgentID(t))
@@ -1397,6 +1402,7 @@ func TestAccStreamingPipelineResource_postgres_abs_optional_values_not_present(t
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_abs_no_optional", "abs_target.account_name", "teststorageaccount"),
 					resource.TestCheckNoResourceAttr("matillion-streaming_pipeline.test_abs_no_optional", "abs_target.prefix"),
 					resource.TestCheckNoResourceAttr("matillion-streaming_pipeline.test_abs_no_optional", "abs_target.decimal_mapping"),
+					resource.TestCheckNoResourceAttr("matillion-streaming_pipeline.test_abs_no_optional", "abs_target.temporal_mapping"),
 				),
 			},
 			{
@@ -1478,6 +1484,7 @@ func TestAccStreamingPipelineResource_postgres_gcs(t *testing.T) {
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_gcs", "gcs_target.bucket", "test-streaming-bucket"),
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_gcs", "gcs_target.prefix", "streaming/data"),
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_gcs", "gcs_target.decimal_mapping", "logical"),
+					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_gcs", "gcs_target.temporal_mapping", "native"),
 				),
 			},
 			{
@@ -1526,9 +1533,10 @@ resource "matillion-streaming_pipeline" "test_gcs" {
   }
 
   gcs_target = {
-    bucket          = "test-streaming-bucket"
-    prefix          = "streaming/data"
-    decimal_mapping = "logical"
+    bucket           = "test-streaming-bucket"
+    prefix           = "streaming/data"
+    decimal_mapping  = "logical"
+    temporal_mapping = "native"
   }
 }
 `, testAccGetAccountID(t), testAccGetRegion(), resourceName, testAccGetProjectID(t), testAccGetAgentID(t))
@@ -1556,6 +1564,7 @@ func TestAccStreamingPipelineResource_postgres_gcs_optional_values_not_present(t
 					resource.TestCheckResourceAttr("matillion-streaming_pipeline.test_gcs_no_optional", "gcs_target.bucket", "test-streaming-bucket"),
 					resource.TestCheckNoResourceAttr("matillion-streaming_pipeline.test_gcs_no_optional", "gcs_target.prefix"),
 					resource.TestCheckNoResourceAttr("matillion-streaming_pipeline.test_gcs_no_optional", "gcs_target.decimal_mapping"),
+					resource.TestCheckNoResourceAttr("matillion-streaming_pipeline.test_gcs_no_optional", "gcs_target.temporal_mapping"),
 				),
 			},
 			{

@@ -19,23 +19,26 @@ type SnowflakeTargetModel struct {
 
 // S3TargetModel represents an Amazon S3 target configuration in the provider schema
 type S3TargetModel struct {
-	Bucket         types.String `tfsdk:"bucket"`
-	Prefix         types.String `tfsdk:"prefix"`
-	DecimalMapping types.String `tfsdk:"decimal_mapping"`
+	Bucket          types.String `tfsdk:"bucket"`
+	Prefix          types.String `tfsdk:"prefix"`
+	DecimalMapping  types.String `tfsdk:"decimal_mapping"`
+	TemporalMapping types.String `tfsdk:"temporal_mapping"`
 }
 
 // AbsTargetModel represents an Azure Blob Storage target configuration in the provider schema
 type AbsTargetModel struct {
-	Container      types.String         `tfsdk:"container"`
-	Prefix         types.String         `tfsdk:"prefix"`
-	AccountName    types.String         `tfsdk:"account_name"`
-	AccountKey     SecretReferenceModel `tfsdk:"account_key"`
-	DecimalMapping types.String         `tfsdk:"decimal_mapping"`
+	Container       types.String         `tfsdk:"container"`
+	Prefix          types.String         `tfsdk:"prefix"`
+	AccountName     types.String         `tfsdk:"account_name"`
+	AccountKey      SecretReferenceModel `tfsdk:"account_key"`
+	DecimalMapping  types.String         `tfsdk:"decimal_mapping"`
+	TemporalMapping types.String         `tfsdk:"temporal_mapping"`
 }
 
 // GcsTargetModel represents a Google Cloud Storage target configuration in the provider schema
 type GcsTargetModel struct {
-	Bucket         types.String `tfsdk:"bucket"`
-	Prefix         types.String `tfsdk:"prefix"`
-	DecimalMapping types.String `tfsdk:"decimal_mapping"`
+	Bucket          types.String `tfsdk:"bucket"`
+	Prefix          types.String `tfsdk:"prefix"`
+	DecimalMapping  types.String `tfsdk:"decimal_mapping"`
+	TemporalMapping types.String `tfsdk:"temporal_mapping"`
 }

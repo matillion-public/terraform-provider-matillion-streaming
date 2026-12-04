@@ -167,25 +167,28 @@ type SnowflakeTargetModel struct {
 // S3TargetModel represents an S3 target configuration
 type S3TargetModel struct {
 	Target
-	Bucket         string `json:"bucket"`
-	Prefix         string `json:"prefix"`
-	DecimalMapping string `json:"decimalMapping,omitempty"`
+	Bucket          string `json:"bucket"`
+	Prefix          string `json:"prefix"`
+	DecimalMapping  string `json:"decimalMapping,omitempty"`
+	TemporalMapping string `json:"temporalMapping,omitempty"`
 }
 
 // AbsTargetModel represents an Azure Blob Storage target configuration
 type AbsTargetModel struct {
 	Target
-	Container      string                  `json:"container"`
-	Prefix         string                  `json:"prefix"`
-	AccountName    string                  `json:"accountName"`
-	AccountKey     PipelineSecretReference `json:"accountKey"`
-	DecimalMapping string                  `json:"decimalMapping,omitempty"`
+	Container       string                  `json:"container"`
+	Prefix          string                  `json:"prefix"`
+	AccountName     string                  `json:"accountName"`
+	AccountKey      PipelineSecretReference `json:"accountKey"`
+	DecimalMapping  string                  `json:"decimalMapping,omitempty"`
+	TemporalMapping string                  `json:"temporalMapping,omitempty"`
 }
 
 // GcsTargetModel represents a Google Cloud Storage target configuration
 type GcsTargetModel struct {
 	Target
-	Bucket         string `json:"bucket"`
-	Prefix         string `json:"prefix"`
-	DecimalMapping string `json:"decimalMapping,omitempty"`
+	Bucket          string `json:"bucket"`
+	Prefix          string `json:"prefix"`
+	DecimalMapping  string `json:"decimalMapping,omitempty"`
+	TemporalMapping string `json:"temporalMapping,omitempty"`
 }

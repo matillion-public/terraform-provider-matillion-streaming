@@ -126,28 +126,31 @@ func mapTargetToClientTarget(model *models.PipelineResourceModel) (interface{}, 
 
 	case model.S3Target != nil:
 		return client.S3TargetModel{
-			Target:         client.Target{Type: "s3"},
-			Bucket:         model.S3Target.Bucket.ValueString(),
-			Prefix:         model.S3Target.Prefix.ValueString(),
-			DecimalMapping: model.S3Target.DecimalMapping.ValueString(),
+			Target:          client.Target{Type: "s3"},
+			Bucket:          model.S3Target.Bucket.ValueString(),
+			Prefix:          model.S3Target.Prefix.ValueString(),
+			DecimalMapping:  model.S3Target.DecimalMapping.ValueString(),
+			TemporalMapping: model.S3Target.TemporalMapping.ValueString(),
 		}, nil
 
 	case model.ABSTarget != nil:
 		return client.AbsTargetModel{
-			Target:         client.Target{Type: "abs"},
-			Container:      model.ABSTarget.Container.ValueString(),
-			Prefix:         model.ABSTarget.Prefix.ValueString(),
-			AccountName:    model.ABSTarget.AccountName.ValueString(),
-			AccountKey:     buildSecretReference(model.ABSTarget.AccountKey),
-			DecimalMapping: model.ABSTarget.DecimalMapping.ValueString(),
+			Target:          client.Target{Type: "abs"},
+			Container:       model.ABSTarget.Container.ValueString(),
+			Prefix:          model.ABSTarget.Prefix.ValueString(),
+			AccountName:     model.ABSTarget.AccountName.ValueString(),
+			AccountKey:      buildSecretReference(model.ABSTarget.AccountKey),
+			DecimalMapping:  model.ABSTarget.DecimalMapping.ValueString(),
+			TemporalMapping: model.ABSTarget.TemporalMapping.ValueString(),
 		}, nil
 
 	case model.GcsTarget != nil:
 		return client.GcsTargetModel{
-			Target:         client.Target{Type: "gcs"},
-			Bucket:         model.GcsTarget.Bucket.ValueString(),
-			Prefix:         model.GcsTarget.Prefix.ValueString(),
-			DecimalMapping: model.GcsTarget.DecimalMapping.ValueString(),
+			Target:          client.Target{Type: "gcs"},
+			Bucket:          model.GcsTarget.Bucket.ValueString(),
+			Prefix:          model.GcsTarget.Prefix.ValueString(),
+			DecimalMapping:  model.GcsTarget.DecimalMapping.ValueString(),
+			TemporalMapping: model.GcsTarget.TemporalMapping.ValueString(),
 		}, nil
 	default:
 		return nil, errors.New("no target type specified")

@@ -122,9 +122,10 @@ resource "matillion-streaming_pipeline" "postgres_to_s3" {
 
   # S3 target configuration
   s3_target = {
-    bucket          = "my-streaming-bucket"
-    prefix          = "streaming/postgres/events"
-    decimal_mapping = "logical"
+    bucket           = "my-streaming-bucket"
+    prefix           = "streaming/postgres/events"
+    decimal_mapping  = "logical"
+    temporal_mapping = "native"
   }
 }
 ```
@@ -294,10 +295,11 @@ resource "matillion-streaming_pipeline" "oracle_to_abs" {
 
   # Azure Blob Storage target configuration
   abs_target = {
-    container       = "streaming-data"
-    prefix          = "streaming/oracle/transactions"
-    account_name    = "mystorageaccount"
-    decimal_mapping = "logical"
+    container        = "streaming-data"
+    prefix           = "streaming/oracle/transactions"
+    account_name     = "mystorageaccount"
+    decimal_mapping  = "logical"
+    temporal_mapping = "native"
     account_key = {
       type = "azure_key_vault"
       name = "storage-account-key"
@@ -344,9 +346,10 @@ resource "matillion-streaming_pipeline" "db2_to_s3" {
 
   # S3 target configuration
   s3_target = {
-    bucket          = "my-streaming-bucket"
-    prefix          = "streaming/db2/data"
-    decimal_mapping = "logical"
+    bucket           = "my-streaming-bucket"
+    prefix           = "streaming/db2/data"
+    decimal_mapping  = "logical"
+    temporal_mapping = "native"
   }
 
   advanced_properties = {
@@ -385,9 +388,10 @@ resource "matillion-streaming_pipeline" "mysql_to_gcs" {
 
   # Google Cloud Storage target configuration
   gcs_target = {
-    bucket          = "streaming-data"
-    prefix          = "streaming/mysql/orders"
-    decimal_mapping = "logical"
+    bucket           = "streaming-data"
+    prefix           = "streaming/mysql/orders"
+    decimal_mapping  = "logical"
+    temporal_mapping = "native"
   }
 }
 ```
@@ -431,6 +435,7 @@ Optional:
 
 - `decimal_mapping` (String) Decimal mapping configuration. Valid values: `logical`, `legacy`
 - `prefix` (String) ABS prefix
+- `temporal_mapping` (String) Determines how date, time and timestamp data is described in the Avro schema of the data files. `native` adds Avro logical types to the schema; `epoch` writes plain integers. If not set, the data files are written as `epoch`. Valid values: `native`, `epoch`
 
 <a id="nestedatt--abs_target--account_key"></a>
 ### Nested Schema for `abs_target.account_key`
@@ -503,6 +508,7 @@ Optional:
 
 - `decimal_mapping` (String) Decimal mapping configuration. Valid values: `logical`, `legacy`
 - `prefix` (String) GCS prefix
+- `temporal_mapping` (String) Determines how date, time and timestamp data is described in the Avro schema of the data files. `native` adds Avro logical types to the schema; `epoch` writes plain integers. If not set, the data files are written as `epoch`. Valid values: `native`, `epoch`
 
 
 <a id="nestedatt--mysql_source"></a>
@@ -657,6 +663,7 @@ Optional:
 
 - `decimal_mapping` (String) Decimal mapping configuration. Valid values: `logical`, `legacy`
 - `prefix` (String) S3 prefix
+- `temporal_mapping` (String) Determines how date, time and timestamp data is described in the Avro schema of the data files. `native` adds Avro logical types to the schema; `epoch` writes plain integers. If not set, the data files are written as `epoch`. Valid values: `native`, `epoch`
 
 
 <a id="nestedatt--snowflake_target"></a>

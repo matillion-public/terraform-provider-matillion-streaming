@@ -25,8 +25,9 @@ resource "matillion-streaming_pipeline" "mysql_to_gcs" {
 
   # Google Cloud Storage target configuration
   gcs_target = {
-    bucket          = "streaming-data"
-    prefix          = "streaming/mysql/orders"
-    decimal_mapping = "logical"
+    bucket           = "streaming-data"
+    prefix           = "streaming/mysql/orders"
+    decimal_mapping  = "logical"
+    temporal_mapping = "native"
   }
 }
