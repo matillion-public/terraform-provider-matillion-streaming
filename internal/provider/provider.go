@@ -46,7 +46,7 @@ func (p MatillionStreamingProvider) Schema(_ context.Context, _ provider.SchemaR
 				Required:            true,
 				MarkdownDescription: "Region to use.",
 				Validators: []validator.String{
-					stringvalidator.OneOf("eu", "us", "au"),
+					stringvalidator.OneOf("eu", "eu2", "us", "au"),
 				},
 			},
 		},
@@ -73,6 +73,8 @@ func (p MatillionStreamingProvider) Configure(ctx context.Context, req provider.
 	switch regionStr {
 	case "eu":
 		region = client.RegionEU
+	case "eu2":
+		region = client.RegionEU2
 	case "au":
 		region = client.RegionAU
 	default: // "us"
