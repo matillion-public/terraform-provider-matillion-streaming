@@ -2,7 +2,7 @@
 
 [![Terraform Registry](https://img.shields.io/badge/terraform-registry-623CE4?logo=terraform)](https://registry.terraform.io/providers/matillion-public/matillion-streaming/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Go Version](https://img.shields.io/badge/go-1.25-00ADD8?logo=go)](go.mod)
+[![Go Version](https://img.shields.io/badge/go-1.26-00ADD8?logo=go)](go.mod)
 
 The Matillion Streaming Terraform provider lets you manage [Matillion Streaming](https://docs.matillion.com/data-productivity-cloud/streaming/docs/streaming-pipelines/) resources as infrastructure-as-code.
 You can declaratively create and manage streaming agents and pipelines that capture data from a source database and write it to either cloud storage or a cloud data warehouse.
@@ -15,7 +15,7 @@ Full documentation is available on the [Terraform Registry](https://registry.ter
 
 - [Terraform](https://developer.hashicorp.com/terraform/downloads) >= 1.0
 - A Matillion Data Productivity Cloud account with [API credentials](https://docs.matillion.com/data-productivity-cloud/api/docs/authentication/)
-- [Go](https://golang.org/doc/install) >= 1.25 (for building the provider from source)
+- [Go](https://golang.org/doc/install) >= 1.26 (for building the provider from source)
 
 
 
