@@ -26,8 +26,9 @@ resource "matillion-streaming_pipeline" "postgres_to_s3" {
 
   # S3 target configuration
   s3_target = {
-    bucket          = "my-streaming-bucket"
-    prefix          = "streaming/postgres/events"
-    decimal_mapping = "logical"
+    bucket           = "my-streaming-bucket"
+    prefix           = "streaming/postgres/events"
+    decimal_mapping  = "logical"
+    temporal_mapping = "native"
   }
 }

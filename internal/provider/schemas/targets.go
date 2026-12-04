@@ -124,6 +124,13 @@ func S3TargetSchema() schema.SingleNestedAttribute {
 					stringvalidator.OneOf("logical", "legacy"),
 				},
 			},
+			"temporal_mapping": schema.StringAttribute{
+				MarkdownDescription: "Determines how date, time and timestamp data is described in the Avro schema of the data files. `native` adds Avro logical types to the schema; `epoch` writes plain integers. If not set, the data files are written as `epoch`. Valid values: `native`, `epoch`",
+				Optional:            true,
+				Validators: []validator.String{
+					stringvalidator.OneOf("native", "epoch"),
+				},
+			},
 		},
 	}
 }
@@ -158,6 +165,13 @@ func ABSTargetSchema() schema.SingleNestedAttribute {
 					stringvalidator.OneOf("logical", "legacy"),
 				},
 			},
+			"temporal_mapping": schema.StringAttribute{
+				MarkdownDescription: "Determines how date, time and timestamp data is described in the Avro schema of the data files. `native` adds Avro logical types to the schema; `epoch` writes plain integers. If not set, the data files are written as `epoch`. Valid values: `native`, `epoch`",
+				Optional:            true,
+				Validators: []validator.String{
+					stringvalidator.OneOf("native", "epoch"),
+				},
+			},
 		},
 	}
 }
@@ -181,6 +195,13 @@ func GcsTargetSchema() schema.SingleNestedAttribute {
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.OneOf("logical", "legacy"),
+				},
+			},
+			"temporal_mapping": schema.StringAttribute{
+				MarkdownDescription: "Determines how date, time and timestamp data is described in the Avro schema of the data files. `native` adds Avro logical types to the schema; `epoch` writes plain integers. If not set, the data files are written as `epoch`. Valid values: `native`, `epoch`",
+				Optional:            true,
+				Validators: []validator.String{
+					stringvalidator.OneOf("native", "epoch"),
 				},
 			},
 		},

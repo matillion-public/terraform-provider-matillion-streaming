@@ -27,10 +27,11 @@ resource "matillion-streaming_pipeline" "oracle_to_abs" {
 
   # Azure Blob Storage target configuration
   abs_target = {
-    container       = "streaming-data"
-    prefix          = "streaming/oracle/transactions"
-    account_name    = "mystorageaccount"
-    decimal_mapping = "logical"
+    container        = "streaming-data"
+    prefix           = "streaming/oracle/transactions"
+    account_name     = "mystorageaccount"
+    decimal_mapping  = "logical"
+    temporal_mapping = "native"
     account_key = {
       type = "azure_key_vault"
       name = "storage-account-key"

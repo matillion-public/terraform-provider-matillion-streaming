@@ -178,6 +178,13 @@ func mapTargetFromAPI(targetData map[string]interface{}, state *models.PipelineR
 			state.S3Target.DecimalMapping = types.StringNull()
 		}
 
+		// Handle temporal mapping with case conversion
+		if temporalMapping, ok := getStringField(targetData, "temporalMapping"); ok {
+			state.S3Target.TemporalMapping = types.StringValue(strings.ToLower(temporalMapping))
+		} else {
+			state.S3Target.TemporalMapping = types.StringNull()
+		}
+
 	case "abs":
 		state.ABSTarget = &models.AbsTargetModel{}
 
@@ -201,6 +208,13 @@ func mapTargetFromAPI(targetData map[string]interface{}, state *models.PipelineR
 			state.ABSTarget.DecimalMapping = types.StringValue(strings.ToLower(decimalMapping))
 		} else {
 			state.ABSTarget.DecimalMapping = types.StringNull()
+		}
+
+		// Handle temporal mapping with case conversion
+		if temporalMapping, ok := getStringField(targetData, "temporalMapping"); ok {
+			state.ABSTarget.TemporalMapping = types.StringValue(strings.ToLower(temporalMapping))
+		} else {
+			state.ABSTarget.TemporalMapping = types.StringNull()
 		}
 
 		// Map account key secret reference
@@ -237,6 +251,13 @@ func mapTargetFromAPI(targetData map[string]interface{}, state *models.PipelineR
 			state.GcsTarget.DecimalMapping = types.StringValue(strings.ToLower(decimalMapping))
 		} else {
 			state.GcsTarget.DecimalMapping = types.StringNull()
+		}
+
+		// Handle temporal mapping with case conversion
+		if temporalMapping, ok := getStringField(targetData, "temporalMapping"); ok {
+			state.GcsTarget.TemporalMapping = types.StringValue(strings.ToLower(temporalMapping))
+		} else {
+			state.GcsTarget.TemporalMapping = types.StringNull()
 		}
 
 	default:
