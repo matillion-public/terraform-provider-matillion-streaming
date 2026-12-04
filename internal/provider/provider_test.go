@@ -97,12 +97,14 @@ func sharedClientForRegion(_ string) (*client.Client, error) {
 	switch regionStr {
 	case "eu":
 		region = client.RegionEU
+	case "eu2":
+		region = client.RegionEU2
 	case "au":
 		region = client.RegionAU
 	case "us":
 		region = client.RegionUS
 	default:
-		return nil, fmt.Errorf("invalid region %s, must be eu, us or au", regionStr)
+		return nil, fmt.Errorf("invalid region %s, must be eu, eu2, us or au", regionStr)
 	}
 
 	c, err := client.NewClient(accountID, region)

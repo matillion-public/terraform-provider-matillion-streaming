@@ -23,9 +23,10 @@ const (
 type Region string
 
 const (
-	RegionEU Region = "eu"
-	RegionUS Region = "us"
-	RegionAU Region = "au"
+	RegionEU  Region = "eu"
+	RegionEU2 Region = "eu2"
+	RegionUS  Region = "us"
+	RegionAU  Region = "au"
 )
 
 type RegionConfig struct {
@@ -38,6 +39,12 @@ var (
 	EUConfig = RegionConfig{
 		AudienceURL: "https://api.matillion.com",
 		ApiURL:      "https://eu1.api.matillion.com/dpc/v1",
+		TokenURL:    "https://id.core.matillion.com/oauth/dpc/token",
+	}
+
+	EU2Config = RegionConfig{
+		AudienceURL: "https://api.matillion.com",
+		ApiURL:      "https://eu2.api.matillion.com/dpc/v1",
 		TokenURL:    "https://id.core.matillion.com/oauth/dpc/token",
 	}
 
@@ -59,6 +66,8 @@ func GetRegionConfig(region Region) RegionConfig {
 	switch region {
 	case RegionEU:
 		config = EUConfig
+	case RegionEU2:
+		config = EU2Config
 	case RegionAU:
 		config = AUConfig
 	default:

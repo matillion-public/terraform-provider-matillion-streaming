@@ -22,14 +22,22 @@ jobs:
     needs: verify-docs
     strategy:
       matrix:
-        region: [us, eu, au]
+        include:
+          - region: us
+            secret_suffix: US
+          - region: eu
+            secret_suffix: EU
+          - region: eu2
+            secret_suffix: EU2
+          - region: au
+            secret_suffix: AU
       fail-fast: false
     uses: ./.github/workflows/acceptance-tests.yml
     with:
       region: ${{ matrix.region }}
     secrets:
-      MATILLION_ACCOUNT_ID: ${{ matrix.region == 'us' && secrets.MATILLION_ACCOUNT_ID_US || matrix.region == 'au' && secrets.MATILLION_ACCOUNT_ID_AU || secrets.MATILLION_ACCOUNT_ID_EU }}
-      MATILLION_PROJECT_ID: ${{ matrix.region == 'us' && secrets.MATILLION_PROJECT_ID_US || matrix.region == 'au' && secrets.MATILLION_PROJECT_ID_AU || secrets.MATILLION_PROJECT_ID_EU }}
-      MATILLION_CLIENT_ID: ${{ matrix.region == 'us' && secrets.MATILLION_CLIENT_ID_US || matrix.region == 'au' && secrets.MATILLION_CLIENT_ID_AU || secrets.MATILLION_CLIENT_ID_EU }}
-      MATILLION_CLIENT_SECRET: ${{ matrix.region == 'us' && secrets.MATILLION_CLIENT_SECRET_US || matrix.region == 'au' && secrets.MATILLION_CLIENT_SECRET_AU || secrets.MATILLION_CLIENT_SECRET_EU }}
+      MATILLION_ACCOUNT_ID: ${{ secrets[format('MATILLION_ACCOUNT_ID_{0}', matrix.secret_suffix)] }}
+      MATILLION_PROJECT_ID: ${{ secrets[format('MATILLION_PROJECT_ID_{0}', matrix.secret_suffix)] }}
+      MATILLION_CLIENT_ID: ${{ secrets[format('MATILLION_CLIENT_ID_{0}', matrix.secret_suffix)] }}
+      MATILLION_CLIENT_SECRET: ${{ secrets[format('MATILLION_CLIENT_SECRET_{0}', matrix.secret_suffix)] }}
       MATILLION_AGENT_ID: ${{ secrets.MATILLION_AGENT_ID }}
